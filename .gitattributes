@@ -1,0 +1,20 @@
+# .gitattributes: tells Git how to treat the contents of files.
+#
+# Why it exists: Windows tools write CRLF line endings (\r\n) and Linux
+# writes LF (\n). Mixed endings make diffs show every line as changed, and
+# shell scripts, Dockerfiles and some YAML tools break on CRLF. You work in
+# WSL, but files can still be created or edited from the Windows side.
+#
+#   text=auto  Git detects which files are text and leaves binaries alone.
+#   eol=lf     Text files are stored and checked out with LF on every OS.
+#
+# Adding this to a repo that already has files? Run this once afterwards
+# to rewrite them with the new rule:  git add --renormalize .
+* text=auto eol=lf
+
+# Images are binary: never convert their line endings or show a text diff.
+*.png binary
+*.jpg binary
+*.jpeg binary
+*.gif binary
+*.ico binary

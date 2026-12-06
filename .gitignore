@@ -1,0 +1,55 @@
+# .gitignore for exercism: files Git should never track.
+#
+# This folder is also your Exercism CLI workspace: `exercism download` puts
+# each exercise in python/<name>/ or javascript/<name>/. This keeps out
+# secrets and the caches the test runners leave behind.
+#
+# Your Exercism API token is NOT in this folder: the CLI keeps it in
+# ~/.config/exercism, outside every repo. Keep it that way.
+#
+# Rules of the format:
+#   - A comment must be on its own line. Text after a pattern on the same
+#     line becomes part of the pattern and silently breaks it.
+#   - A trailing slash (name/) matches folders only.
+#   - A pattern with no slash at the start matches at any depth.
+#   - A leading ! brings back something an earlier line ignored.
+
+# ------------------------------------------------------------------
+# Secrets
+# ------------------------------------------------------------------
+.env
+.env.*
+
+# ------------------------------------------------------------------
+# Python exercises
+# ------------------------------------------------------------------
+# Bytecode and the cache pytest writes in each exercise folder.
+__pycache__/
+*.py[cod]
+.pytest_cache/
+.venv/
+
+# ------------------------------------------------------------------
+# JavaScript exercises
+# ------------------------------------------------------------------
+# Each exercise installs its own test tools. Rebuild with the install
+# command in the exercise's HELP.md; never commit them.
+node_modules/
+coverage/
+
+# Deliberately NOT ignored: the .exercism/ folder inside each exercise.
+# It tells the CLI which exercise a folder belongs to, so `exercism submit`
+# still works after a fresh clone. It holds your public Exercism handle and
+# the exercise's URL, nothing secret.
+
+# ------------------------------------------------------------------
+# Editors and operating systems
+# ------------------------------------------------------------------
+# Keep the shared no-AI settings file, ignore the rest of .vscode.
+# It has to be .vscode/* (not .vscode/) for the ! line to work.
+.vscode/*
+!.vscode/settings.json
+.idea/
+*.swp
+.DS_Store
+Thumbs.db
