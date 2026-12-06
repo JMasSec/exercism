@@ -1,0 +1,20 @@
+// .vscode/settings.json: workspace settings for anyone who opens this repo.
+//
+// Workspace settings override user settings, so these apply even when the
+// repo is opened with a profile that has AI turned on. VS Code reads this
+// file as "JSON with comments", so // comments are allowed here. They are
+// not allowed in ordinary .json files.
+{
+  // The no-AI rule, enforced by the editor. Hides and disables chat, inline
+  // suggestions, next-edit suggestions and the Copilot extensions. Your
+  // "Warden (no AI)" profile already does this; this file makes it a
+  // property of the repo, not just of your profile.
+  "chat.disableAIFeatures": true,
+
+  // New files get LF line endings, matching .gitattributes.
+  "files.eol": "\n",
+
+  // Keep diffs clean: no trailing spaces, and every file ends in a newline.
+  "files.trimTrailingWhitespace": true,
+  "files.insertFinalNewline": true
+}

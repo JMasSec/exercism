@@ -1,0 +1,28 @@
+# .pre-commit-config.yaml: checks that run automatically on `git commit`.
+#
+# pre-commit reads this file, installs each hook into its own cache, and
+# runs the hooks against the files you've staged. If a hook fails, the
+# commit is stopped and nothing is recorded.
+#
+# One-time setup in each clone of this repo:
+#   pre-commit install               # adds the hook to .git/hooks/pre-commit
+#   pre-commit autoupdate --freeze   # pins `rev` below to a commit SHA
+#
+# Run every hook against every file (do this after editing this file):
+#   pre-commit run --all-files
+
+repos:
+  # Gitleaks scans your staged changes for secrets: API keys, tokens,
+  # passwords and private keys. Catching one here means it never enters
+  # Git history, where it is very hard to remove completely.
+  - repo: https://github.com/gitleaks/gitleaks
+    # `rev` chooses which version of Gitleaks runs. A tag like v8.24.2 can
+    # be moved by whoever controls that repo; a commit SHA can't.
+    # `pre-commit autoupdate --freeze` swaps this for the newest release's
+    # SHA and keeps the tag as a comment. Review that change in a PR like
+    # any other dependency update (supply chain, OWASP A03).
+    rev: 2ca41cc1372d1e939a6a879f18cdc19fc1cac1ce  # frozen: v8.30.0
+    hooks:
+      # This hook builds Gitleaks from source with Go. You don't need Go
+      # installed: pre-commit downloads it the first time.
+      - id: gitleaks
